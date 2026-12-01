@@ -1,12 +1,6 @@
 
 
-fun readInput() =
-    String.Companion::class.java
-        .getResourceAsStream("/day01.txt")
-        ?.bufferedReader()
-        ?.readLines()
-        ?.filter { it.isNotEmpty() }
-        ?: error("Cannot read input")
+
 
 fun findGizmos(input: List<Int>, sort: Comparator<MutableMap.MutableEntry<Int,Int>>): Int {
     val counts = mutableMapOf<Int, Int>()
@@ -22,7 +16,7 @@ fun findGizmos(input: List<Int>, sort: Comparator<MutableMap.MutableEntry<Int,In
 }
 
 fun main() {
-    val parts = readInput()
+    val parts = readInput("day01.txt")
         .map { it.toInt() }
 
     println(findGizmos(parts,
